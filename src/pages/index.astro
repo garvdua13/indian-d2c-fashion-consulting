@@ -1,0 +1,727 @@
+---
+import Icon from "../components/Icon.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import "../styles/global.css";
+
+const base = import.meta.env.BASE_URL;
+
+const brands = [
+  {
+    name: "Bewakoof",
+    archetype: "Accessible pop culture",
+    audience: "Value-conscious Gen Z and millennials",
+    offer: "Graphic tees, casualwear, licensed collaborations",
+    price: "Value",
+    priceAnchor: "₹399–₹799 tees",
+    promotion: "High",
+    channels: "D2C, stores, broad digital discovery",
+    hook: "Humour, fandom, frequent offers",
+    implication: "Wins reach and conversion through accessible entry prices.",
+    source: 5,
+    tone: "mint",
+  },
+  {
+    name: "The Souled Store",
+    archetype: "Fandom lifestyle",
+    audience: "Pop-culture communities",
+    offer: "Licensed merchandise, originals, sneakers, casualwear",
+    price: "Mid",
+    priceAnchor: "₹799–₹1,499 oversized tees",
+    promotion: "Medium",
+    channels: "D2C plus expanding stores",
+    hook: "IP, community, collection breadth",
+    implication: "Turns identity and fandom into repeatable collections.",
+    source: 6,
+    tone: "lavender",
+  },
+  {
+    name: "Snitch",
+    archetype: "Men’s trend-first fashion",
+    audience: "Young, style-aware men",
+    offer: "Shirts, trousers, co-ords, occasion and casualwear",
+    price: "Mid",
+    priceAnchor: "₹659–₹1,219 sampled shirts",
+    promotion: "Medium",
+    channels: "Web, app, and stores",
+    hook: "Rapid assortment and head-to-toe styling",
+    implication: "Competes on newness, convenience, and wardrobe breadth.",
+    source: 7,
+    tone: "sky",
+  },
+  {
+    name: "Rare Rabbit",
+    archetype: "Premium contemporary menswear",
+    audience: "Urban, quality-seeking professionals",
+    offer: "Polished shirts, knitwear, trousers, jackets",
+    price: "Premium",
+    priceAnchor: "₹1,498–₹3,299 sampled shirts",
+    promotion: "Low–medium",
+    channels: "D2C plus strong retail presence",
+    hook: "Elevated design and premium cues",
+    implication: "Protects price through a refined, coherent brand world.",
+    source: 8,
+    tone: "peach",
+  },
+  {
+    name: "Bonkers Corner",
+    archetype: "Gen Z streetwear",
+    audience: "Youth and oversized-fit shoppers",
+    offer: "Oversized tees, streetwear, cultural collaborations",
+    price: "Value–mid",
+    priceAnchor: "₹799–₹1,299 oversized tees",
+    promotion: "Medium–high",
+    channels: "D2C-led, social-first discovery",
+    hook: "Bold graphics, drops, collaborations",
+    implication: "Uses culture and visual distinctiveness to earn attention.",
+    source: 9,
+    tone: "rose",
+  },
+];
+
+const swot = [
+  {
+    label: "Strengths",
+    tone: "mint",
+    items: ["Agile D2C operating model", "Focused initial assortment", "First-party customer data", "Fast creative testing cycles"],
+  },
+  {
+    label: "Weaknesses",
+    tone: "peach",
+    items: ["Low unaided awareness", "Dependence on paid acquisition", "Limited trust and social proof", "Small content-production engine"],
+  },
+  {
+    label: "Opportunities",
+    tone: "sky",
+    items: ["Gen Z discovery through social content", "Campus and micro-creator communities", "Tier 2+ e-retail participation", "Low-risk pop-up and marketplace tests"],
+  },
+  {
+    label: "Threats",
+    tone: "lavender",
+    items: ["Discount-led competitive intensity", "Rising media costs", "Short trend and inventory cycles", "Returns and margin leakage"],
+  },
+];
+
+const channels = [
+  { channel: "Micro-creators", audience: 5, efficiency: 4, learning: 4, scale: 4, speed: 4, score: 86, role: "Lead" },
+  { channel: "Referral programme", audience: 4, efficiency: 5, learning: 5, scale: 3, speed: 3, score: 84, role: "Build" },
+  { channel: "Paid social", audience: 5, efficiency: 2, learning: 4, scale: 5, speed: 5, score: 81, role: "Test" },
+  { channel: "Campus ambassadors", audience: 4, efficiency: 4, learning: 4, scale: 3, speed: 2, score: 73, role: "Pilot" },
+  { channel: "Marketplaces", audience: 4, efficiency: 3, learning: 2, scale: 5, speed: 4, score: 70, role: "Selective" },
+  { channel: "Pop-ups", audience: 3, efficiency: 2, learning: 5, scale: 2, speed: 2, score: 58, role: "Validate" },
+];
+
+const roadmap = [
+  {
+    window: "Days 0–30",
+    title: "Prove the Proposition",
+    actions: ["Define 2 high-contrast customer archetypes", "Test 3 product stories with 12 micro-creators", "Instrument baseline CAC, conversion, returns, and repeat intent"],
+    gate: "One proposition shows clear creative and landing-page signal.",
+  },
+  {
+    window: "Days 31–60",
+    title: "Launch the Community Loop",
+    actions: ["Release 3 small-batch drops", "Recruit ambassadors across 10 campuses", "Launch give-get referral credit and UGC briefs"],
+    gate: "Referral and creator cohorts beat cold-paid traffic on contribution economics.",
+  },
+  {
+    window: "Days 61–90",
+    title: "Scale What Earns the Right",
+    actions: ["Shift spend toward winning cohorts and creative", "Test one marketplace for discovery", "Run 2 pop-ups to validate fit, trust, and local demand"],
+    gate: "Scale only channels that meet margin-after-returns and repeat thresholds.",
+  },
+];
+
+const sources = [
+  {
+    id: 1,
+    title: "How India Shops Online 2025",
+    publisher: "Bain & Company and Flipkart",
+    url: "https://stories-admin.wasd.in/uploads/bain_report_how_india_shops_online_2025_e8b72ad2e8.pdf",
+    note: "Trend-first fashion market sizing, online penetration, price mix, and the social-led test-to-scale playbook.",
+  },
+  {
+    id: 2,
+    title: "Market for Textiles & Clothing: National Household Survey 2024",
+    publisher: "Press Information Bureau, Ministry of Textiles",
+    url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2249452&lang=1&reg=1",
+    note: "Domestic textile demand, long-term growth, category mix, and sustainability signals.",
+  },
+  {
+    id: 3,
+    title: "Weaving a New India Identity",
+    publisher: "Deloitte India",
+    url: "https://www.deloitte.com/in/en/Industries/consumer/perspectives/fashion-report.html",
+    note: "2026 perspective on affordable premiumisation, changing purchase triggers, and discovery-to-intent behaviour.",
+  },
+  {
+    id: 4,
+    title: "Retail Industry in India",
+    publisher: "India Brand Equity Foundation",
+    url: "https://www.ibef.org/industry/retail-india",
+    note: "E-retail shopper scale, omnichannel expansion, and growth beyond major metropolitan markets.",
+  },
+  {
+    id: 5,
+    title: "Plain and Oversized T-Shirts",
+    publisher: "Bewakoof",
+    url: "https://www.bewakoof.com/men-plain-t-shirts",
+    note: "Observed assortment, listed prices, promotional mechanics, and fit breadth.",
+  },
+  {
+    id: 6,
+    title: "Best Oversized T-Shirts",
+    publisher: "The Souled Store",
+    url: "https://www.thesouledstore.com/tags/best-oversized-t-shirts",
+    note: "Observed originals, licensed merchandise, assortment breadth, and listed prices.",
+  },
+  {
+    id: 7,
+    title: "Matteo Light Blue Checks Shirt and About SNITCH",
+    publisher: "SNITCH",
+    url: "https://www.snitch.com/men-shirts/matteo-light-blue-checks-shirt/8448376242338/buy",
+    note: "Observed listed and sale price, fit, product details, and digital merchandising.",
+  },
+  {
+    id: 8,
+    title: "LAYERR-26 Shirt and Rare Rabbit Store Locator",
+    publisher: "Rare Rabbit / The House of Rare",
+    url: "https://thehouseofrare.com/products/layerr-26-mens-shirt-white",
+    note: "Observed premium list price, design cues, fabric, and fit proposition.",
+  },
+  {
+    id: 9,
+    title: "On the Go Oversized T-Shirt",
+    publisher: "Bonkers Corner",
+    url: "https://www.bonkerscorner.com/products/on-the-go-oversized-t-shirt",
+    note: "Observed streetwear proposition, listed and sale price, fabric cues, returns policy, and promotional framing.",
+  },
+  {
+    id: 10,
+    title: "Bewakoof Store Locator",
+    publisher: "Bewakoof",
+    url: "https://www.bewakoof.com/find-a-store",
+    note: "Evidence of physical retail presence alongside the owned digital channel.",
+  },
+  {
+    id: 11,
+    title: "The Souled Store Store Locator",
+    publisher: "The Souled Store",
+    url: "https://www.thesouledstore.com/stores-near-me",
+    note: "Evidence of an expanding omnichannel footprint across Indian cities.",
+  },
+  {
+    id: 12,
+    title: "About SNITCH",
+    publisher: "SNITCH",
+    url: "https://www.snitch.com/about-us",
+    note: "Official articulation of its menswear proposition, D2C model, app, inclusivity, and physical-store expansion.",
+  },
+  {
+    id: 13,
+    title: "Rare Rabbit Store Locator",
+    publisher: "Rare Rabbit / The House of Rare",
+    url: "https://stores-rarerabbit.thehouseofrare.com/",
+    note: "Evidence of a broad physical retail footprint supporting its premium positioning.",
+  },
+  {
+    id: 14,
+    title: "About Bonkers Corner",
+    publisher: "Bonkers Corner",
+    url: "https://www.bonkerscorner.com/pages/about-us",
+    note: "Official description of its expressive, inclusive streetwear proposition.",
+  },
+];
+
+const title = "Indian D2C Fashion Market | Independent Consulting Case";
+const description = "A five-brand benchmark and 90-day customer acquisition strategy for a hypothetical Indian D2C apparel challenger.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f3" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://garvdua13.github.io/indian-d2c-fashion-consulting/" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="canonical" href="https://garvdua13.github.io/indian-d2c-fashion-consulting/" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to Case Study</a>
+
+    <header class="sticky top-0 z-50 border-b border-stone-300/70 bg-canvas/90 backdrop-blur-xl">
+      <div class="shell flex min-h-16 items-center justify-between gap-5">
+        <a class="group flex items-center gap-3 no-underline" href="#top" aria-label="Return to the top">
+          <span class="grid size-8 place-items-center rounded-full bg-ink text-xs font-bold text-white">GD</span>
+          <span class="hidden text-xs font-bold tracking-[0.12em] text-ink uppercase sm:inline">Strategy Case</span>
+        </a>
+        <nav aria-label="Case study navigation">
+          <ul class="flex list-none items-center gap-1 p-0 text-xs font-semibold text-stone-600 sm:gap-4">
+            <li><a class="rounded-full px-3 py-2 no-underline hover:bg-white hover:text-ink" href="#benchmark">Benchmark</a></li>
+            <li><a class="rounded-full px-3 py-2 no-underline hover:bg-white hover:text-ink" href="#strategy">Strategy</a></li>
+            <li class="hidden sm:block"><a class="rounded-full px-3 py-2 no-underline hover:bg-white hover:text-ink" href="#sources">Sources</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="relative overflow-hidden pt-20 pb-16 md:pt-28 md:pb-24">
+        <div class="pointer-events-none absolute top-8 -left-20 size-80 rounded-full bg-mint/70 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute top-24 -right-24 size-96 rounded-full bg-lavender/70 blur-3xl" aria-hidden="true"></div>
+        <div class="shell relative">
+          <div class="mb-10 flex flex-wrap items-center gap-2">
+            <span class="pill">Independent Portfolio Project</span>
+            <span class="pill">Public-Source Research</span>
+            <span class="pill">28 July 2026</span>
+          </div>
+          <h1 class="display max-w-[14ch]">
+            The Next D2C Fashion Winner Will Build a <em>Community</em>, Not a Coupon Habit.
+          </h1>
+          <div class="mt-10 grid gap-8 md:grid-cols-[1fr_0.58fr] md:items-end">
+            <p class="m-0 max-w-[66ch] text-lg leading-8 text-stone-600 md:text-xl">
+              A five-brand competitive benchmark and 90-day customer-acquisition blueprint for a hypothetical Indian apparel challenger—built from observable market signals, not invented client results.
+            </p>
+            <div class="flex flex-wrap gap-3 md:justify-end">
+              <a class="button-primary" href="#recommendation">
+                View Recommendation
+                <Icon name="arrow" />
+              </a>
+              <a class="button-secondary" href="https://github.com/garvdua13/indian-d2c-fashion-consulting" target="_blank" rel="noopener noreferrer">
+                GitHub Repository
+                <Icon name="external" />
+              </a>
+            </div>
+          </div>
+          <dl class="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-[1.6rem] border border-stone-300/80 bg-stone-300/80 md:grid-cols-4">
+            <div class="bg-paper p-5 md:p-7">
+              <dt class="text-xs font-bold tracking-[0.12em] text-stone-500 uppercase">Brands</dt>
+              <dd class="tabular mt-3 font-serif text-4xl leading-none text-ink md:text-5xl">5</dd>
+            </div>
+            <div class="bg-paper p-5 md:p-7">
+              <dt class="text-xs font-bold tracking-[0.12em] text-stone-500 uppercase">Lenses</dt>
+              <dd class="tabular mt-3 font-serif text-4xl leading-none text-ink md:text-5xl">7</dd>
+            </div>
+            <div class="bg-paper p-5 md:p-7">
+              <dt class="text-xs font-bold tracking-[0.12em] text-stone-500 uppercase">Channels</dt>
+              <dd class="tabular mt-3 font-serif text-4xl leading-none text-ink md:text-5xl">6</dd>
+            </div>
+            <div class="bg-paper p-5 md:p-7">
+              <dt class="text-xs font-bold tracking-[0.12em] text-stone-500 uppercase">Roadmap</dt>
+              <dd class="tabular mt-3 font-serif text-4xl leading-none text-ink md:text-5xl">90<span class="ml-1 text-xl">days</span></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <SectionHeading
+            eyebrow="01 / Executive Answer"
+            title="A Sharp Point of View, Grounded in the Market"
+            intro="The case asks where a new apparel brand can credibly compete—and which acquisition channels deserve the first rupee."
+          />
+          <div class="mt-12 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+            <article class="card relative overflow-hidden p-7 md:p-10">
+              <div class="absolute -right-16 -bottom-20 size-64 rounded-full bg-mint/80 blur-3xl" aria-hidden="true"></div>
+              <div class="relative">
+                <span class="mb-8 grid size-11 place-items-center rounded-full bg-ink text-white"><Icon name="insight" size={21} /></span>
+                <p class="eyebrow">Core Insight</p>
+                <h2 class="mt-4 mb-0 max-w-[17ch] font-serif text-4xl leading-[1.03] tracking-[-0.035em] text-ink md:text-6xl">
+                  The Crowded Middle Is Not a Positioning
+                </h2>
+                <p class="mt-6 mb-0 max-w-[62ch] text-base leading-7">
+                  Competitors already own value-led pop culture, fandom merchandise, men’s fast fashion, premium contemporary wear, and expressive streetwear. A new entrant should not imitate all five. It should own a narrow community, build social proof through small drops, and earn scale through cohort economics.
+                </p>
+              </div>
+            </article>
+            <div class="grid gap-5">
+              <article class="card p-7">
+                <p class="eyebrow">Market Signal 01</p>
+                <p class="mt-4 mb-2 font-serif text-4xl leading-none text-ink">US$8–10B</p>
+                <p class="m-0 text-sm">projected Indian trend-first fashion GMV by 2028 in Bain and Flipkart’s 2025 analysis.<sup><a class="source-link ml-1" href="#source-1">1</a></sup></p>
+              </article>
+              <article class="card p-7">
+                <p class="eyebrow">Market Signal 02</p>
+                <p class="mt-4 mb-2 font-serif text-4xl leading-none text-ink">50–55%</p>
+                <p class="m-0 text-sm">projected online share of trend-first fashion GMV by 2028, up from 35–40% in 2024.<sup><a class="source-link ml-1" href="#source-1">1</a></sup></p>
+              </article>
+              <article class="card p-7">
+                <p class="eyebrow">Market Signal 03</p>
+                <p class="mt-4 mb-2 font-serif text-4xl leading-none text-ink">₹14.95L Cr</p>
+                <p class="m-0 text-sm">India’s 2024 textile market size in the Ministry of Textiles household-demand study.<sup><a class="source-link ml-1" href="#source-2">2</a></sup></p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="benchmark" class="section bg-paper/55">
+        <div class="shell">
+          <SectionHeading
+            eyebrow="02 / Competitive Benchmark"
+            title="Five Brands. Five Distinct Reasons to Choose"
+            intro="This benchmark uses observable public signals across positioning, audience, assortment, price tier, promotion, channels, and acquisition hooks. Price anchors are point-in-time, category-specific observations—not a like-for-like basket."
+          />
+
+          <div class="mt-12 overflow-x-auto rounded-[1.5rem] border border-stone-300 bg-paper shadow-soft">
+            <table class="w-full min-w-[980px] border-collapse text-left text-sm">
+              <caption class="sr-only">Comparative analysis of five Indian D2C fashion brands</caption>
+              <thead>
+                <tr class="border-b border-stone-300 bg-stone-100/70 text-xs tracking-[0.08em] text-stone-600 uppercase">
+                  <th class="px-5 py-4 font-bold" scope="col">Brand</th>
+                  <th class="px-5 py-4 font-bold" scope="col">Archetype</th>
+                  <th class="px-5 py-4 font-bold" scope="col">Primary Audience</th>
+                  <th class="px-5 py-4 font-bold" scope="col">Price Tier</th>
+                  <th class="px-5 py-4 font-bold" scope="col">Observed Price Anchor</th>
+                  <th class="px-5 py-4 font-bold" scope="col">Promo</th>
+                  <th class="px-5 py-4 font-bold" scope="col">Acquisition Hook</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brands.map((brand) => (
+                  <tr class="border-b border-stone-200 align-top last:border-0">
+                    <th class="px-5 py-5 font-bold text-ink" scope="row">{brand.name}</th>
+                    <td class="px-5 py-5">{brand.archetype}</td>
+                    <td class="px-5 py-5">{brand.audience}</td>
+                    <td class="tabular px-5 py-5">{brand.price}</td>
+                    <td class="tabular px-5 py-5">{brand.priceAnchor}<sup><a class="source-link ml-1" href={`#source-${brand.source}`}>{brand.source}</a></sup></td>
+                    <td class="px-5 py-5">{brand.promotion}</td>
+                    <td class="px-5 py-5">{brand.hook}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+            {brands.map((brand, index) => (
+              <article class:list={["card flex min-h-full flex-col p-6", `brand-${brand.tone}`]}>
+                <div class="mb-8 flex items-center justify-between">
+                  <span class="tabular text-xs font-bold tracking-[0.12em] text-stone-500">0{index + 1}</span>
+                  <span class="size-3 rounded-full bg-current opacity-50" aria-hidden="true"></span>
+                </div>
+                <h3 class="m-0 font-serif text-2xl leading-tight text-ink">{brand.name}</h3>
+                <p class="mt-2 mb-0 text-xs font-bold tracking-[0.08em] text-stone-500 uppercase">{brand.archetype}</p>
+                <p class="mt-5 mb-0 text-sm leading-6">{brand.implication}</p>
+                <p class="mt-auto pt-6 text-xs leading-5 text-stone-500">{brand.offer}</p>
+              </article>
+            ))}
+          </div>
+
+          <div class="mt-14 grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
+            <div>
+              <p class="eyebrow">Positioning Map</p>
+              <h3 class="mt-4 mb-0 max-w-[13ch] font-serif text-4xl leading-[1.05] tracking-[-0.035em] text-ink">The Whitespace Sits Between Belonging and Restraint</h3>
+              <p class="mt-5 mb-0 max-w-[46ch]">A challenger can avoid the loudest graphic battlefield by offering design-led essentials tied to a specific community and occasion—then use limited drops to keep the proposition fresh.</p>
+            </div>
+            <figure class="card m-0 p-5 md:p-8">
+              <div class="relative aspect-[1.12] overflow-hidden rounded-2xl border border-stone-300 bg-white md:aspect-[1.65]">
+                <div class="absolute inset-x-10 top-1/2 border-t border-dashed border-stone-300" aria-hidden="true"></div>
+                <div class="absolute inset-y-10 left-1/2 border-l border-dashed border-stone-300" aria-hidden="true"></div>
+                <span class="absolute top-4 left-1/2 -translate-x-1/2 text-[0.65rem] font-bold tracking-[0.1em] text-stone-500 uppercase">Bold Expression</span>
+                <span class="absolute bottom-4 left-1/2 -translate-x-1/2 text-[0.65rem] font-bold tracking-[0.1em] text-stone-500 uppercase">Refined Essentials</span>
+                <span class="absolute top-1/2 left-2 -translate-y-1/2 -rotate-90 text-[0.65rem] font-bold tracking-[0.1em] text-stone-500 uppercase">Accessible</span>
+                <span class="absolute top-1/2 right-0 -translate-y-1/2 rotate-90 text-[0.65rem] font-bold tracking-[0.1em] text-stone-500 uppercase">Premium</span>
+
+                <span class="map-dot top-[24%] left-[20%] bg-mint">Bewakoof</span>
+                <span class="map-dot top-[16%] left-[42%] bg-lavender">Souled Store</span>
+                <span class="map-dot top-[52%] left-[53%] bg-sky">Snitch</span>
+                <span class="map-dot top-[70%] left-[76%] bg-peach">Rare Rabbit</span>
+                <span class="map-dot top-[35%] left-[24%] bg-rose">Bonkers</span>
+                <span class="map-dot top-[61%] left-[38%] border-2 border-dashed border-ink bg-white text-ink">Whitespace</span>
+              </div>
+              <figcaption class="mt-4 text-xs leading-5 text-stone-500">Author’s directional synthesis of public brand signals; axes and placement are interpretive.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <SectionHeading
+            eyebrow="03 / SWOT"
+            title="The Hypothetical Challenger Starts Agile—but Untrusted"
+            intro="The strategic problem is not generating awareness at any cost. It is converting a focused proposition into social proof, repeat behaviour, and contribution margin."
+          />
+          <div class="mt-12 grid gap-4 md:grid-cols-2">
+            {swot.map((quadrant) => (
+              <article class:list={["card p-7 md:p-8", `swot-${quadrant.tone}`]}>
+                <h3 class="m-0 font-serif text-3xl font-normal text-ink">{quadrant.label}</h3>
+                <ul class="mt-6 mb-0 grid list-none gap-3 p-0">
+                  {quadrant.items.map((item) => (
+                    <li class="flex items-start gap-3 text-sm leading-6">
+                      <span class="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-white text-ink"><Icon name="check" size={13} /></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="strategy" class="section bg-ink text-white">
+        <div class="shell">
+          <div class="border-t border-white/20 pt-5">
+            <p class="eyebrow !text-stone-400">04 / Channel Prioritisation</p>
+            <div class="mt-5 grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+              <h2 class="m-0 max-w-[14ch] font-serif text-5xl leading-[0.98] font-normal tracking-[-0.045em] text-white md:text-7xl">Acquire Through Trust. Retain Through Identity.</h2>
+              <p class="m-0 max-w-[54ch] text-stone-300">Illustrative scores weight audience fit (30%), efficiency hypothesis (25%), learning control (20%), scale (15%), and execution speed (10%). They are hypotheses for testing—not measured performance.</p>
+            </div>
+          </div>
+
+          <div class="mt-12 overflow-x-auto rounded-[1.5rem] border border-white/15">
+            <table class="w-full min-w-[980px] border-collapse text-left text-sm">
+              <caption class="sr-only">Illustrative customer acquisition channel prioritisation</caption>
+              <thead>
+                <tr class="border-b border-white/15 bg-white/5 text-xs tracking-[0.08em] text-stone-400 uppercase">
+                  <th class="px-5 py-4" scope="col">Channel</th>
+                  <th class="tabular px-5 py-4 text-center" scope="col">Audience Fit</th>
+                  <th class="tabular px-5 py-4 text-center" scope="col">Efficiency</th>
+                  <th class="tabular px-5 py-4 text-center" scope="col">Learning</th>
+                  <th class="tabular px-5 py-4 text-center" scope="col">Scale</th>
+                  <th class="tabular px-5 py-4 text-center" scope="col">Speed</th>
+                  <th class="tabular px-5 py-4 text-center" scope="col">Score / 100</th>
+                  <th class="px-5 py-4" scope="col">Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                {channels.map((channel) => (
+                  <tr class="border-b border-white/10 last:border-0">
+                    <th class="px-5 py-5 font-semibold text-white" scope="row">{channel.channel}</th>
+                    <td class="tabular px-5 py-5 text-center">{channel.audience}</td>
+                    <td class="tabular px-5 py-5 text-center">{channel.efficiency}</td>
+                    <td class="tabular px-5 py-5 text-center">{channel.learning}</td>
+                    <td class="tabular px-5 py-5 text-center">{channel.scale}</td>
+                    <td class="tabular px-5 py-5 text-center">{channel.speed}</td>
+                    <td class="tabular px-5 py-5 text-center font-bold text-white">{channel.score}</td>
+                    <td class="px-5 py-5"><span class="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold text-white">{channel.role}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="recommendation" class="section">
+        <div class="shell">
+          <SectionHeading
+            eyebrow="05 / Recommendation"
+            title="Build a Campus-to-Community Growth Flywheel"
+            intro="Start with a narrowly defined tribe, use creators and ambassadors to manufacture trust, and turn each first purchase into content, referral, and repeat behaviour."
+          />
+          <div class="mt-12 grid gap-5 lg:grid-cols-3">
+            <article class="card p-7 md:p-8">
+              <span class="grid size-11 place-items-center rounded-full bg-mint text-ink"><Icon name="trend" /></span>
+              <p class="eyebrow mt-8">Pillar 01</p>
+              <h3 class="mt-3 mb-0 font-serif text-3xl font-normal text-ink">Creator-Led Micro-Drops</h3>
+              <p class="mt-4 mb-0 text-sm leading-6">Brief micro-creators around repeatable product stories, not one-off endorsements. Release small batches, measure creative-to-conversion, and restock only validated designs.</p>
+            </article>
+            <article class="card p-7 md:p-8">
+              <span class="grid size-11 place-items-center rounded-full bg-lavender text-ink"><Icon name="target" /></span>
+              <p class="eyebrow mt-8">Pillar 02</p>
+              <h3 class="mt-3 mb-0 font-serif text-3xl font-normal text-ink">Referral and Campus Loops</h3>
+              <p class="mt-4 mb-0 text-sm leading-6">Recruit visible campus connectors, reward both advocate and buyer, and make customer content part of the brand system. Track referred cohorts separately from paid traffic.</p>
+            </article>
+            <article class="card p-7 md:p-8">
+              <span class="grid size-11 place-items-center rounded-full bg-peach text-ink"><Icon name="insight" /></span>
+              <p class="eyebrow mt-8">Pillar 03</p>
+              <h3 class="mt-3 mb-0 font-serif text-3xl font-normal text-ink">Discovery Outside, Loyalty Inside</h3>
+              <p class="mt-4 mb-0 text-sm leading-6">Use marketplaces and pop-ups selectively to acquire discovery and trust. Move repeat customers toward the owned site through service, early access, and community—not blanket discounts.</p>
+            </article>
+          </div>
+
+          <aside class="mt-8 rounded-[1.7rem] border border-stone-300 bg-white p-7 md:p-10" aria-labelledby="guardrail-title">
+            <div class="grid gap-6 md:grid-cols-[0.7fr_1.3fr] md:items-center">
+              <div>
+                <p class="eyebrow">Economic Guardrail</p>
+                <h3 id="guardrail-title" class="mt-3 mb-0 font-serif text-3xl font-normal text-ink">Scale Contribution, Not Vanity</h3>
+              </div>
+              <p class="m-0 text-sm leading-7">The decision metric is contribution margin after discounts, shipping, payment costs, and returns—paired with 60- and 90-day repeat. CAC alone can make a high-return, low-retention cohort look healthier than it is.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section bg-paper/60">
+        <div class="shell">
+          <SectionHeading
+            eyebrow="06 / 90-Day Roadmap"
+            title="Sequence Learning Before Scale"
+            intro="Each phase ends with an evidence gate. The brand earns the right to invest by proving proposition, channel, and cohort quality in that order."
+          />
+          <ol class="mt-12 grid list-none gap-5 p-0 lg:grid-cols-3">
+            {roadmap.map((phase, index) => (
+              <li class="card flex flex-col p-7 md:p-8">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="pill">{phase.window}</span>
+                  <span class="tabular font-serif text-3xl text-stone-400">0{index + 1}</span>
+                </div>
+                <h3 class="mt-8 mb-0 font-serif text-3xl font-normal leading-tight text-ink">{phase.title}</h3>
+                <ul class="mt-6 mb-0 grid list-none gap-3 p-0">
+                  {phase.actions.map((action) => (
+                    <li class="flex gap-3 text-sm leading-6">
+                      <span class="mt-1 text-emerald-700"><Icon name="check" size={16} /></span>
+                      <span>{action}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="mt-auto pt-8">
+                  <p class="m-0 border-t border-stone-200 pt-5 text-xs leading-5 text-stone-500"><strong class="text-ink">Evidence gate:</strong> {phase.gate}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <SectionHeading
+            eyebrow="07 / Measurement"
+            title="One Dashboard. Three Layers of Truth"
+            intro="The KPI system connects acquisition efficiency to commercial quality, so the team can see whether growth is durable."
+          />
+          <div class="mt-12 grid gap-px overflow-hidden rounded-[1.6rem] border border-stone-300 bg-stone-300 lg:grid-cols-3">
+            <article class="bg-paper p-7 md:p-8">
+              <p class="eyebrow">Acquire</p>
+              <h3 class="mt-3 mb-0 font-serif text-3xl font-normal text-ink">Attention → Intent</h3>
+              <p class="mt-5 mb-0 text-sm leading-6">Qualified reach, creator CAC, click-through rate, landing-page conversion, new-customer CAC.</p>
+            </article>
+            <article class="bg-paper p-7 md:p-8">
+              <p class="eyebrow">Monetise</p>
+              <h3 class="mt-3 mb-0 font-serif text-3xl font-normal text-ink">Order → Contribution</h3>
+              <p class="mt-5 mb-0 text-sm leading-6">Average order value, gross margin, discount rate, return rate, contribution margin after returns.</p>
+            </article>
+            <article class="bg-paper p-7 md:p-8">
+              <p class="eyebrow">Retain</p>
+              <h3 class="mt-3 mb-0 font-serif text-3xl font-normal text-ink">Customer → Community</h3>
+              <p class="mt-5 mb-0 text-sm leading-6">Referral share, UGC participation, 60/90-day repeat, cohort revenue, customer payback period.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" class="section bg-stone-200/45">
+        <div class="shell">
+          <SectionHeading
+            eyebrow="08 / Methodology & Sources"
+            title="Transparent Enough to Challenge"
+            intro="Desk research was refreshed on 28 July 2026. Brand observations are point-in-time snapshots. Strategic conclusions are the author’s synthesis; all targets and scores are illustrative."
+          />
+          <div class="mt-12 grid gap-4 md:grid-cols-2">
+            {sources.map((source) => (
+              <article id={`source-${source.id}`} class="card p-6 scroll-mt-24">
+                <div class="flex gap-4">
+                  <span class="tabular grid size-9 shrink-0 place-items-center rounded-full bg-stone-100 text-xs font-bold text-ink">{source.id}</span>
+                  <div class="min-w-0">
+                    <h3 class="m-0 text-sm font-bold text-ink">{source.title}</h3>
+                    <p class="mt-1 mb-0 text-xs text-stone-500">{source.publisher}</p>
+                    <p class="mt-3 mb-0 text-sm leading-6">{source.note}</p>
+                    <a class="link-arrow mt-4 break-words" href={source.url} target="_blank" rel="noopener noreferrer">
+                      Open Source
+                      <Icon name="external" size={15} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div class="mt-10 rounded-[1.5rem] border border-dashed border-stone-400 bg-transparent p-6 text-sm leading-6">
+            <strong class="text-ink">Important limitation:</strong> This is an independent portfolio case for a hypothetical apparel brand. It is not commissioned by, affiliated with, or based on confidential data from any company named above.
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <div class="relative overflow-hidden rounded-[2rem] bg-ink px-7 py-12 text-white md:px-12 md:py-16">
+            <div class="absolute -top-20 -right-20 size-72 rounded-full bg-emerald-300/20 blur-3xl" aria-hidden="true"></div>
+            <div class="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+              <div>
+                <p class="eyebrow !text-stone-400">Resume-Ready Evidence</p>
+                <h2 class="mt-4 mb-0 max-w-[15ch] font-serif text-4xl leading-[1.02] font-normal tracking-[-0.035em] text-white md:text-6xl">From 2 Bullets to a Defensible Case</h2>
+                <p class="mt-5 mb-0 max-w-[64ch] text-stone-300">The repository includes the full methodology, scorecards, source trail, and polished case-study site—so every resume claim has evidence behind it.</p>
+              </div>
+              <a class="button-secondary !border-white/30 !bg-white !text-ink" href="https://github.com/garvdua13/indian-d2c-fashion-consulting" target="_blank" rel="noopener noreferrer">
+                Review the Work
+                <Icon name="external" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-stone-300 py-8">
+      <div class="shell flex flex-col gap-3 text-xs text-stone-500 sm:flex-row sm:items-center sm:justify-between">
+        <p class="m-0">Independent strategy case by Garv Dua.</p>
+        <p class="m-0">Built with Astro and Tailwind CSS · Public-source research</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .brand-mint {
+    color: var(--color-ink);
+  }
+
+  .brand-lavender {
+    color: var(--color-ink);
+  }
+
+  .brand-sky {
+    color: var(--color-ink);
+  }
+
+  .brand-peach {
+    color: var(--color-ink);
+  }
+
+  .brand-rose {
+    color: var(--color-ink);
+  }
+
+  .swot-mint {
+    background: var(--color-paper);
+  }
+
+  .swot-peach {
+    background: var(--color-paper);
+  }
+
+  .swot-sky {
+    background: var(--color-paper);
+  }
+
+  .swot-lavender {
+    background: var(--color-paper);
+  }
+
+  .map-dot {
+    position: absolute;
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.5rem 0.72rem;
+    color: var(--color-ink);
+    font-size: 0.68rem;
+    font-weight: 750;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    box-shadow: var(--shadow-soft);
+  }
+</style>
